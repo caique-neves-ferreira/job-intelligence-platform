@@ -1,0 +1,30 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+
+# Node / frontend
+node_modules/
+dist/
+coverage/
+.vite/
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+
+# SO
+.DS_Store
+Thumbs.db
