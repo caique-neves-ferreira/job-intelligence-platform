@@ -4,7 +4,8 @@
 
 ## Estado atual
 
-Planejamento e system design. **Nenhum código implementado.**
+Planejamento, system design e **spike de validação** escrito.
+**Produto (.NET) não implementado.**
 
 ## Feito
 
@@ -12,18 +13,36 @@ Planejamento e system design. **Nenhum código implementado.**
 - System design v0.1 (`docs/architecture/system-design.md`).
 - ADRs 0001–0007 (0003 e 0004 aceitos; demais propostos).
 - `AGENTS.md` e `README.md`.
+- Spike descartável `spike/market-snapshot/` (Python): coleta, extração por
+  LLM com cache, catálogo, currículo, aderência declarada × evidenciada e
+  relatório.
+
+## Sessão de 03/12/2026 — spike
+
+- **Arquivos:** `spike/market-snapshot/*`; correção da regra de hierarquia
+  de competências em `system-design.md` (11.2) e em ADR-0006.
+- **Testes executados:** `python -m pytest -q tests` em
+  `spike/market-snapshot` — 8 testes, todos passaram (offline, fontes e LLM
+  simulados).
+- **Não validado:** coleta real (a rede do ambiente de desenvolvimento
+  bloqueia as fontes) e qualidade da extração por LLM real. Isso é o que o
+  spike existe para medir, rodando na máquina do mantenedor.
 
 ## Decisões pendentes antes do M0
 
+- **Resultado do spike:** o retrato do mercado é útil? (checklist na seção 8
+  do relatório gerado).
 - Aceitar ou ajustar ADRs propostos (0001, 0002, 0005, 0006, 0007).
 - Objetivo do produto: ferramenta pessoal, portfólio ou SaaS.
 - Cobertura de fontes para a região Brasil.
 
 ## Próxima tarefa
 
-M0 — Foundation: solution .NET com módulos e hosts, PostgreSQL via
-Docker Compose, dashboard vazio, CI e testes arquiteturais.
+Rodar o spike com vagas e currículo reais e registrar a conclusão aqui.
+Se positiva: M0 — Foundation.
 
 ## Problemas conhecidos
 
-Nenhum (sem código).
+- Slugs de Greenhouse/Lever/Ashby em `config.yaml` são exemplos não
+  verificados.
+- Adzuna devolve descrições truncadas.

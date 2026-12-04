@@ -1,0 +1,8 @@
+# Competências que você domina e o currículo pode não mostrar (origem UserDeclaration).
+# Com evidence_url (repositório, artigo, projeto), vira ProjectEvidence e conta como evidenciado.
+# Nível: 1 básico, 2 intermediário, 3 avançado, 4 especialista.
+# Exemplos (descomente e ajuste):
+skills: []
+#  - {skill: "Kubernetes", level: 2}
+#  - {skill: "Kafka", level: 3}
+#  - {skill: "LLM", level: 2, evidence_url: "https://github.com/caique-neves-ferreira/pr-review-agent"}

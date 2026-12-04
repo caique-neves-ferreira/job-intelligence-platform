@@ -1,0 +1,74 @@
+# Configuração do spike. Edite à vontade: é descartável.
+
+target_profile:
+  name: "Senior .NET / Backend — remoto"
+  # A vaga entra na amostra se o TÍTULO casar com algum destes padrões (regex, sem diferenciar maiúsculas)...
+  title_include:
+    - "backend|back-end|back end"
+    - "\\.net|dotnet|c#"
+    - "software engineer|software developer|desenvolvedor|developer"
+  # ...e não casar com nenhum destes.
+  title_exclude:
+    - "front-?end|\\bios\\b|android|mobile|data scientist|designer|\\bqa\\b|sdet|\\bintern|estagi|junior|júnior|\\bjr\\b|manager|director|sales|recruit"
+  # E a DESCRIÇÃO precisar mencionar pelo menos um destes (deixe vazio para não filtrar).
+  description_must_mention:
+    - "\\.net|dotnet|c#|asp\\.net"
+  # Só vagas com título sênior (senior, sr, staff, lead, principal, sênior, pleno/sênior).
+  senior_only: false
+  # Tamanho máximo da amostra (as mais recentes primeiro).
+  max_jobs: 150
+
+sources:
+  # Agregadores públicos (sem chave). Respeite os termos: poucas chamadas por dia.
+  remotive:
+    enabled: true
+    searches: [".net", "c#", "backend"]
+  remoteok:
+    enabled: true
+  # Adzuna exige ADZUNA_APP_ID e ADZUNA_APP_KEY (cadastro gratuito em developer.adzuna.com).
+  # Descrições da Adzuna vêm truncadas: qualidade de extração menor.
+  adzuna:
+    enabled: true
+    countries: ["br", "us", "gb"]
+    what: ".net developer"
+    pages: 2
+  # Quadros de empresas (ATS). Coloque o "slug" da empresa:
+  #   greenhouse: boards.greenhouse.io/<slug>  ou job-boards.greenhouse.io/<slug>
+  #   lever:      jobs.lever.co/<slug>
+  #   ashby:      jobs.ashbyhq.com/<slug>
+  # Os slugs abaixo são exemplos e NÃO foram verificados: troque por empresas que você
+  # sabe que contratam .NET/backend remoto. Slug inválido só gera aviso.
+  greenhouse:
+    enabled: true
+    boards: ["gitlab", "stripe"]
+  lever:
+    enabled: true
+    sites: []
+  ashby:
+    enabled: true
+    boards: []
+  # Vagas coladas à mão: um arquivo .txt ou .md por vaga em data/manual/.
+  # Útil para vagas de LinkedIn/Gupy que você já está vendo. Primeira linha = título.
+  manual:
+    enabled: true
+
+llm:
+  provider: anthropic
+  # Modelo para extração de vagas (barato) e de currículo (pode ser o mesmo).
+  model_jobs: "claude-haiku-5-5"
+  model_resume: "claude-haiku-5-5"
+  max_workers: 4
+  # Preço por milhão de tokens, para estimar custo no relatório. Preencha com o preço atual
+  # do seu provedor; vazio = relatório mostra só tokens.
+  price_per_mtok_input: null
+  price_per_mtok_output: null
+
+resume:
+  # Nome e outros termos a remover do currículo antes de enviar à IA (além de e-mail/telefone/URLs).
+  redact_terms: []
+
+scoring:
+  min_frequency: 0.05      # competências em menos de 5% das vagas não entram no score
+  parent_partial_fit: 0.7  # ter ASP.NET Core atende 70% de um requisito genérico de .NET
+  top_market_skills: 30
+  top_gaps: 15

@@ -15,7 +15,9 @@ a comparação e a explicação do score não funcionam.
   `skill_alias` e `unresolved_term`.
 - `ISkillResolver` converte texto em `SkillId` com confiança; termos não
   resolvidos vão para curadoria, nunca são descartados em silêncio.
-- Hierarquia permite atendimento parcial (ASP.NET Core ⊂ .NET).
+- Hierarquia: a competência específica atende a genérica por inteiro
+  (ASP.NET Core atende .NET); a genérica atende a específica só
+  parcialmente (SQL atende SQL Server × fator).
 - Catálogo inicial semeado com as competências do perfil de referência
   e das primeiras amostras.
 

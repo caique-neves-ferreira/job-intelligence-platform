@@ -1,0 +1,6 @@
+# Dados gerados e currículos ficam fora do Git
+*
+!.gitignore
+!manual/
+manual/*
+!manual/.gitkeep

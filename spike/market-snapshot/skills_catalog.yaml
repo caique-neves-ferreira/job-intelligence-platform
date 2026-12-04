@@ -1,0 +1,69 @@
+# Catálogo canônico de competências (semente do spike).
+# id: identificador estável; parent: competência mais genérica (atendimento parcial).
+# aliases: comparados em minúsculas, sem versão no final (".NET 8" -> ".net").
+# Termos não reconhecidos aparecem no relatório para curadoria: adicione aqui.
+
+- {id: csharp, name: "C#", category: language, aliases: ["c#", "csharp", "c sharp"]}
+- {id: dotnet, name: ".NET", category: framework, aliases: [".net", "dotnet", "dot net", ".net core", "net core", ".net framework", "asp.net", "asp net"]}
+- {id: aspnet-core, name: "ASP.NET Core", category: framework, parent: dotnet, aliases: ["asp.net core", "aspnet core", "asp.net web api", "web api", "asp.net core web api", "minimal apis", "minimal api"]}
+- {id: ef-core, name: "Entity Framework", category: framework, parent: dotnet, aliases: ["entity framework", "entity framework core", "ef core", "ef", "linq"]}
+- {id: blazor, name: "Blazor", category: framework, parent: dotnet, aliases: ["blazor"]}
+- {id: java, name: "Java", category: language, aliases: ["java"]}
+- {id: spring, name: "Spring", category: framework, aliases: ["spring", "spring boot"]}
+- {id: python, name: "Python", category: language, aliases: ["python"]}
+- {id: go, name: "Go", category: language, aliases: ["go", "golang"]}
+- {id: nodejs, name: "Node.js", category: framework, aliases: ["node", "node.js", "nodejs"]}
+- {id: typescript, name: "TypeScript", category: language, aliases: ["typescript", "ts"]}
+- {id: javascript, name: "JavaScript", category: language, aliases: ["javascript", "js"]}
+- {id: react, name: "React", category: framework, aliases: ["react", "react.js", "reactjs"]}
+- {id: angular, name: "Angular", category: framework, aliases: ["angular", "angularjs"]}
+- {id: sql, name: "SQL", category: database, aliases: ["sql", "relational databases", "relational database", "rdbms"]}
+- {id: sql-server, name: "SQL Server", category: database, parent: sql, aliases: ["sql server", "mssql", "ms sql", "microsoft sql server", "t-sql", "tsql"]}
+- {id: postgresql, name: "PostgreSQL", category: database, parent: sql, aliases: ["postgresql", "postgres"]}
+- {id: mysql, name: "MySQL", category: database, parent: sql, aliases: ["mysql"]}
+- {id: oracle, name: "Oracle", category: database, parent: sql, aliases: ["oracle", "pl/sql", "plsql"]}
+- {id: nosql, name: "NoSQL", category: database, aliases: ["nosql"]}
+- {id: mongodb, name: "MongoDB", category: database, parent: nosql, aliases: ["mongodb", "mongo"]}
+- {id: cosmosdb, name: "Cosmos DB", category: database, parent: nosql, aliases: ["cosmos db", "cosmosdb", "azure cosmos db"]}
+- {id: dynamodb, name: "DynamoDB", category: database, parent: nosql, aliases: ["dynamodb", "dynamo db"]}
+- {id: redis, name: "Redis", category: database, aliases: ["redis"]}
+- {id: elasticsearch, name: "Elasticsearch", category: database, aliases: ["elasticsearch", "elastic search", "opensearch", "elk"]}
+- {id: cloud, name: "Cloud", category: cloud, aliases: ["cloud", "cloud computing", "cloud platforms", "public cloud"]}
+- {id: aws, name: "AWS", category: cloud, parent: cloud, aliases: ["aws", "amazon web services"]}
+- {id: aws-lambda, name: "AWS Lambda", category: cloud, parent: aws, aliases: ["lambda", "aws lambda"]}
+- {id: azure, name: "Azure", category: cloud, parent: cloud, aliases: ["azure", "microsoft azure"]}
+- {id: azure-functions, name: "Azure Functions", category: cloud, parent: azure, aliases: ["azure functions"]}
+- {id: gcp, name: "GCP", category: cloud, parent: cloud, aliases: ["gcp", "google cloud", "google cloud platform"]}
+- {id: serverless, name: "Serverless", category: cloud, aliases: ["serverless"]}
+- {id: messaging, name: "Mensageria", category: messaging, aliases: ["messaging", "message queues", "message queue", "message brokers", "message broker", "queues", "pub/sub", "pubsub"]}
+- {id: kafka, name: "Kafka", category: messaging, parent: messaging, aliases: ["kafka", "apache kafka"]}
+- {id: rabbitmq, name: "RabbitMQ", category: messaging, parent: messaging, aliases: ["rabbitmq", "rabbit mq"]}
+- {id: azure-service-bus, name: "Azure Service Bus", category: messaging, parent: messaging, aliases: ["azure service bus", "service bus"]}
+- {id: sqs-sns, name: "SQS/SNS", category: messaging, parent: messaging, aliases: ["sqs", "sns", "aws sqs", "aws sns", "amazon sqs"]}
+- {id: event-driven, name: "Arquitetura orientada a eventos", category: architecture, aliases: ["event-driven architecture", "event driven architecture", "event-driven", "event driven", "event sourcing", "eda"]}
+- {id: microservices, name: "Microsserviços", category: architecture, aliases: ["microservices", "microservice architecture", "microservices architecture"]}
+- {id: distributed-systems, name: "Sistemas distribuídos", category: architecture, aliases: ["distributed systems", "distributed architecture", "distributed computing"]}
+- {id: system-design, name: "System design", category: architecture, aliases: ["system design", "software architecture", "architecture", "scalable systems", "scalability", "high availability"]}
+- {id: ddd, name: "DDD", category: architecture, aliases: ["ddd", "domain-driven design", "domain driven design"]}
+- {id: clean-architecture, name: "Clean Architecture", category: architecture, aliases: ["clean architecture", "hexagonal architecture", "onion architecture"]}
+- {id: cqrs, name: "CQRS", category: architecture, aliases: ["cqrs"]}
+- {id: design-patterns, name: "Design patterns / SOLID", category: practice, aliases: ["design patterns", "solid", "solid principles", "object-oriented programming", "oop", "object oriented programming", "oo design"]}
+- {id: rest-api, name: "APIs REST", category: architecture, aliases: ["rest", "rest api", "rest apis", "restful", "restful apis", "restful api", "api design", "apis", "web apis"]}
+- {id: grpc, name: "gRPC", category: architecture, aliases: ["grpc"]}
+- {id: graphql, name: "GraphQL", category: architecture, aliases: ["graphql"]}
+- {id: docker, name: "Docker", category: devops, aliases: ["docker", "containers", "containerization"]}
+- {id: kubernetes, name: "Kubernetes", category: devops, aliases: ["kubernetes", "k8s", "aks", "eks", "gke"]}
+- {id: terraform, name: "Terraform / IaC", category: devops, aliases: ["terraform", "infrastructure as code", "iac", "bicep", "cloudformation", "pulumi"]}
+- {id: ci-cd, name: "CI/CD", category: devops, aliases: ["ci/cd", "ci cd", "cicd", "continuous integration", "continuous delivery", "continuous deployment", "github actions", "azure devops", "jenkins", "gitlab ci"]}
+- {id: git, name: "Git", category: devops, aliases: ["git", "github", "gitlab", "version control"]}
+- {id: observability, name: "Observabilidade", category: devops, aliases: ["observability", "monitoring", "logging", "opentelemetry", "datadog", "new relic", "prometheus", "grafana", "application insights", "tracing"]}
+- {id: testing, name: "Testes automatizados", category: practice, aliases: ["testing", "unit testing", "unit tests", "automated testing", "integration testing", "xunit", "nunit", "tdd", "test-driven development", "test automation"]}
+- {id: performance, name: "Performance", category: practice, aliases: ["performance", "performance optimization", "performance tuning", "profiling", "low latency"]}
+- {id: security, name: "Segurança de aplicações", category: practice, aliases: ["security", "application security", "secure coding", "owasp", "oauth", "oauth2", "openid connect", "oidc", "jwt", "authentication", "authorization", "iam"]}
+- {id: agile, name: "Agile / Scrum", category: practice, aliases: ["agile", "scrum", "kanban", "agile methodologies"]}
+- {id: code-review, name: "Code review", category: practice, aliases: ["code review", "code reviews"]}
+- {id: mentoring, name: "Mentoria / liderança técnica", category: soft_skill, aliases: ["mentoring", "mentorship", "technical leadership", "tech lead", "leadership", "coaching"]}
+- {id: communication, name: "Comunicação", category: soft_skill, aliases: ["communication", "communication skills", "written communication", "verbal communication", "collaboration", "stakeholder management"]}
+- {id: english, name: "Inglês", category: soft_skill, aliases: ["english", "fluent english", "english proficiency", "inglês", "ingles", "advanced english"]}
+- {id: llm, name: "IA generativa / LLM", category: other, aliases: ["llm", "llms", "generative ai", "genai", "large language models", "openai", "ai", "machine learning", "ml", "rag", "ai agents", "prompt engineering"]}
+- {id: fintech, name: "Domínio financeiro", category: domain, aliases: ["fintech", "financial services", "payments", "banking", "finance"]}

@@ -758,8 +758,13 @@ Calculado **duas vezes**:
 - **evidenciado:** considera só claims com origem `Resume`,
   `ProjectEvidence` ou `Assessment`.
 
-Hierarquia do catálogo conta parcialmente: ter ASP.NET Core atende
-parcialmente um requisito genérico de ".NET" (fator configurável).
+Hierarquia do catálogo:
+
+- a competência **mais específica atende a genérica por inteiro**:
+  ASP.NET Core nível 4 atende ".NET" nível 4; Kafka atende "Mensageria";
+- a **genérica atende a específica só parcialmente**: "SQL" atende
+  "SQL Server" × fator configurável (0,7 no spike);
+- competências irmãs não se atendem (Azure não atende AWS).
 
 ### 11.3 Score agregado
 
