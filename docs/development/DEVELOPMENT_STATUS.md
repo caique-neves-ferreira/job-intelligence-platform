@@ -50,6 +50,18 @@ Planejamento, system design e **spike de validação** escrito.
 - **Pendente:** ruleset na `main` com o check `review / review` obrigatório
   (repositório público desde 10/12/2026).
 
+## Sessão de 10/12/2026 — spike: structured outputs
+
+- **Problema:** o spike pedia saída estruturada forçando ferramenta
+  (`tool_choice`), que a API recusa nos modelos atuais (HTTP 400). Mesmo
+  defeito encontrado e corrigido no pr-review-agent. Nenhuma extração real
+  teria funcionado.
+- **Arquivos:** `spike/market-snapshot/spike.py` (`call_tool` usa
+  `output_config.format`; `strict_schema` adapta os schemas) e
+  `spike/market-snapshot/tests/test_spike.py` (3 testes novos).
+- **Testes executados:** `python -m pytest -q tests` — 11 passaram (API
+  simulada). Chamada real ainda não validada.
+
 ## Próxima tarefa
 
 Rodar o spike com vagas e currículo reais e registrar a conclusão aqui.
