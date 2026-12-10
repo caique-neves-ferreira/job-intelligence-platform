@@ -49,6 +49,7 @@ declarações), rode `python spike.py report`, que não gasta IA.
 | `config.yaml` → `target_profile` | Filtros de título e de stack, senioridade, tamanho da amostra |
 | `config.yaml` → `sources` | Ligar e desligar fontes; **colocar slugs de empresas** em Greenhouse, Lever e Ashby |
 | `data/manual/*.txt` | Colar vagas que você está vendo (LinkedIn, Gupy). Uma por arquivo, título na primeira linha |
+| `data/seed/vagas_seed_30.json` | 30 vagas reais de .NET sênior (links e metadados, sem descrição). `python seed_to_manual.py` baixa cada uma para `data/manual/`; as que não abrirem viram `.pending` para colar à mão |
 | `declared.yaml` | Competências que você tem e o currículo não mostra. Com `evidence_url`, contam como evidenciadas |
 | `skills_catalog.yaml` | Aliases. O relatório lista os termos não reconhecidos: adicione e rode `report` |
 
