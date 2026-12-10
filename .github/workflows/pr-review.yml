@@ -1,0 +1,63 @@
+name: PR Review Agent
+
+# Revisa cada PR com o pr-review-agent (github.com/caique-neves-ferreira/pr-review-agent)
+# contra as regras de docs/pr-standards.md deste repositório.
+# O agente fica fixado num commit: para atualizar, troque AGENT_REF.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  AGENT_REF: 51344ab0568527cfa61b8d071321ed77e98196d0
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checar segredo
+        id: key
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::warning::OPENAI_API_KEY não configurada; revisão pulada."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout deste repositório
+        if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@v4
+
+      - name: Checkout do pr-review-agent
+        if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: caique-neves-ferreira/pr-review-agent
+          ref: ${{ env.AGENT_REF }}
+          path: .pr-review-agent
+
+      - uses: actions/setup-dotnet@v4
+        if: steps.key.outputs.ok == 'true'
+        with:
+          dotnet-version: '9.0.x'
+
+      # Roda a partir da raiz deste repo: o agente lê docs/pr-standards.md daqui.
+      - name: Rodar revisão
+        if: steps.key.outputs.ok == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: dotnet run --project .pr-review-agent/tools/PrReview.Agent
