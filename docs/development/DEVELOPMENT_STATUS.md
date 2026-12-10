@@ -39,12 +39,16 @@ Planejamento, system design e **spike de validação** escrito.
 ## Sessão de 10/12/2026 — revisão automática de PR
 
 - **Arquivos:** `.github/workflows/pr-review.yml` e `docs/pr-standards.md`.
-- Cada PR é revisado pelo pr-review-agent (repositório público, fixado no
-  commit `51344ab`), contra `docs/pr-standards.md`. Violação High falha o check.
-- **Pré-requisito:** segredo `OPENAI_API_KEY` no repositório. Sem ele, o job
-  é pulado com um aviso.
-- **Não validado:** a execução no GitHub Actions; só a sintaxe do YAML foi
-  conferida.
+- Cada PR é revisado pelo pr-review-agent (Claude, .NET 10) via reusable
+  workflow `pr-review-agent/.github/workflows/review.yml@v1`, contra
+  `docs/pr-standards.md`. Severidade por regra; `[High]` falha o check.
+- Substitui a primeira versão (PR #2), que chamava a versão OpenAI do agente
+  fixada no commit `51344ab` e era pulada sem aviso por falta de
+  `OPENAI_API_KEY`.
+- **Pré-requisito:** segredo `ANTHROPIC_API_KEY` no repositório.
+- **Validação:** o próprio PR desta mudança roda o workflow.
+- **Pendente:** ruleset na `main` com o check `review / review` obrigatório
+  (repositório público desde 10/12/2026).
 
 ## Próxima tarefa
 
