@@ -36,6 +36,16 @@ Planejamento, system design e **spike de validação** escrito.
 - Objetivo do produto: ferramenta pessoal, portfólio ou SaaS.
 - Cobertura de fontes para a região Brasil.
 
+## Sessão de 10/12/2026 — revisão automática de PR
+
+- **Arquivos:** `.github/workflows/pr-review.yml` e `docs/pr-standards.md`.
+- Cada PR é revisado pelo pr-review-agent (repositório público, fixado no
+  commit `51344ab`), contra `docs/pr-standards.md`. Violação High falha o check.
+- **Pré-requisito:** segredo `OPENAI_API_KEY` no repositório. Sem ele, o job
+  é pulado com um aviso.
+- **Não validado:** a execução no GitHub Actions; só a sintaxe do YAML foi
+  conferida.
+
 ## Próxima tarefa
 
 Rodar o spike com vagas e currículo reais e registrar a conclusão aqui.
