@@ -233,3 +233,47 @@ def test_hierarchy_specific_satisfies_generic_but_not_reverse():
     assert spike.user_level(prof, cat, "messaging", "evidenced", 0.7) == 0   # declaração não é evidência
     assert spike.user_level(prof, cat, "sql-server", "declared", 0.7) == pytest.approx(2.8)  # genérico × 0,7
     assert spike.user_level(prof, cat, "azure", "declared", 0.7) == 0        # irmã não atende
+
+
+# --- structured outputs -----------------------------------------------------------------
+
+def test_strict_schema_adapta_restricoes():
+    s = spike.strict_schema(spike.JOB_TOOL["input_schema"])
+    assert s["additionalProperties"] is False
+    item = s["properties"]["requirements"]["items"]
+    assert item["additionalProperties"] is False
+    assert "minimum" not in item["properties"]["level"] and "maximum" not in item["properties"]["level"]
+    assert "minimum=1" in item["properties"]["level"]["description"]
+    assert s["properties"]["years_experience_min"] == {"anyOf": [{"type": "integer"}, {"type": "null"}]}
+
+
+def test_call_tool_usa_output_config_e_le_json_do_texto():
+    import json as _json
+    import httpx
+    sent = {}
+
+    def handler(request):
+        sent.update(_json.loads(request.content))
+        return httpx.Response(200, json={
+            "model": "claude-haiku-5-5", "stop_reason": "end_turn",
+            "content": [{"type": "text", "text": '{"skills": [{"skill": "C#", "level": 4, "evidence": "Banco X"}]}'}],
+            "usage": {"input_tokens": 10, "output_tokens": 5},
+        })
+
+    client = spike.AnthropicClient("fake")
+    client.http = httpx.Client(transport=httpx.MockTransport(handler))
+    res = client.call_tool("claude-haiku-5-5", "sys", "texto", spike.RESUME_TOOL)
+
+    assert "tool_choice" not in sent and "tools" not in sent
+    assert sent["output_config"]["format"]["type"] == "json_schema"
+    assert res.data["skills"][0]["skill"] == "C#"
+    assert (res.tokens_in, res.tokens_out) == (10, 5)
+
+
+def test_call_tool_falha_em_resposta_truncada():
+    import httpx
+    client = spike.AnthropicClient("fake")
+    client.http = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={
+        "stop_reason": "max_tokens", "content": [{"type": "text", "text": '{"skills": ['}], "usage": {}})))
+    with pytest.raises(spike.LLMError, match="max_tokens"):
+        client.call_tool("m", "sys", "texto", spike.RESUME_TOOL)
